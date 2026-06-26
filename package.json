@@ -1,0 +1,54 @@
+{
+  "name": "sorteo-aurora-inmobiliaria",
+  "version": "1.0.0",
+  "description": "Aplicación de sorteo para Aurora Inmobiliaria",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "author": "Aurora Inmobiliaria",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.aurora.sorteo",
+    "productName": "Sorteo Aurora Inmobiliaria",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "logoAisa.jpg",
+      "assets/**/*"
+    ]
+  }
+}
